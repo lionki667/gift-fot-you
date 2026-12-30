@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10070a"><title>Цветы для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#10070a;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 38%,#391018 0,#18090d 45%,#090507 100%);min-height:100vh}
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px;text-align:center;position:relative;isolation:isolate}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(255,90,40,.13),transparent 42%);animation:pulse 4s ease-in-out infinite;z-index:-1}
+.intro h1{font-size:clamp(2rem,8vw,3.5rem);font-weight:normal;margin:0 0 14px;color:#ffe4d2;text-shadow:0 0 22px #a82a2a}
+.intro p{color:#d8b9ad;font-size:1.1rem;margin:0 0 34px}
+button{border:1px solid #d98b79;border-radius:999px;padding:16px 28px;background:linear-gradient(135deg,#9b1c2d,#5a101c);color:#fff;font-size:1.05rem;letter-spacing:.03em;box-shadow:0 0 28px #9b1c2d55;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.97)}.gift{display:none;animation:appear 1.4s ease both;width:100%;max-width:700px}.gift.show{display:block}
+.art-wrap{position:relative;margin:auto;width:min(100%,560px);filter:drop-shadow(0 0 28px #ff5a2429)}
+.art{width:100%;height:auto;display:block;border-radius:18px;mask-image:linear-gradient(to bottom,black 90%,transparent 100%);animation:float 5s ease-in-out infinite}
+.caption{font-size:clamp(1.35rem,5vw,2.2rem);line-height:1.45;color:#ffe1d5;margin:6px auto 10px;max-width:650px;text-shadow:0 0 18px #9b1c2d}
+.sub{font-family:Arial,sans-serif;font-size:.95rem;color:#c6a19a;letter-spacing:.04em}
+.particle{position:fixed;bottom:-20px;width:3px;height:3px;background:#ffb56d;border-radius:50%;box-shadow:0 0 10px 3px #ff6b25aa;pointer-events:none;animation:rise linear forwards;z-index:2}
+.petal{position:fixed;top:-30px;color:#b51f37;font-size:18px;pointer-events:none;animation:fall linear forwards;z-index:2;filter:drop-shadow(0 0 4px #ff6a37)}
+@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main class="screen"><div class="glow"></div>
+<section class="intro" id="intro"><h1>Для тебя ❤️</h1><p>Я приготовил маленький подарок…</p><button id="open">Открыть подарок ❤️</button></section>
+<section class="gift" id="gift"><div class="art-wrap"><img class="art" src="bouquet.png" alt="Букет красных и кремовых роз в бордовой упаковке, сияющий в огоньках"></div><div class="caption">Пусть этот букет напомнит тебе,<br>как много в мире красоты и тепла ❤️</div><div class="sub">От всего сердца</div></section>
+</main>
+<script>
+const open=document.getElementById('open'),intro=document.getElementById('intro'),gift=document.getElementById('gift');
+open.addEventListener('click',()=>{intro.style.display='none';gift.classList.add('show');document.body.dataset.open='1';makePetals();});
+function particle(){const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.opacity=.4+Math.random()*.7;p.style.width=p.style.height=(2+Math.random()*3)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),12000)}
+setInterval(particle,220);
+function makePetals(){setInterval(()=>{const p=document.createElement('i');p.className='petal';p.textContent=Math.random()>.5?'❧':'♥';p.style.left=Math.random()*100+'vw';p.style.opacity=.25+Math.random()*.55;p.style.animationDuration=(8+Math.random()*8)+'s';p.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),17000)},900)}
+</script></body></html>
